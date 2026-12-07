@@ -1,7 +1,8 @@
-export const WA_NUMBER = '6282226897783';
+/** Link WhatsApp ke nomor tertentu, dengan pesan awal (opsional). */
+export function waUrl(number: string, text?: string) {
+  const n = (number || '').replace(/\D/g, '');
+  return `https://wa.me/${n}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+}
 
-/** Link WhatsApp dengan teks bebas. */
-export const waText = (text: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-
-/** Link WhatsApp "Halo Indoprima, saya mau tanya harga …". */
-export const waHarga = (n: string) => waText('Halo Indoprima, saya mau tanya harga ' + n);
+/** Pesan "Halo Indoprima, saya mau tanya harga …". */
+export const hargaText = (n: string) => 'Halo Indoprima, saya mau tanya harga ' + n;

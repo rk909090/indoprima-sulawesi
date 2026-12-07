@@ -17,3 +17,6 @@ npm-debug.log*
 # local tooling
 .vercel
 .claude/
+
+# kredensial admin lokal (jangan di-commit)
+admin-login.txt

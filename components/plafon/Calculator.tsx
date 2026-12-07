@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { waText } from '@/lib/wa';
+import { waUrl } from '@/lib/wa';
 import { track } from '@/lib/track';
 
 const inputStyle = { font: 'inherit', fontWeight: '500', fontSize: '18px', padding: '12px 14px', border: '1.5px solid #B9C4D3', borderRadius: '10px', color: '#1B2430' } as const;
@@ -10,7 +10,9 @@ const lenBase = { padding: '10px 18px', borderRadius: '999px', font: 'inherit', 
 const lenOn = { background: '#13294B', color: '#FFFFFF', border: '2px solid #13294B' } as const;
 const lenOff = { background: '#FFFFFF', color: '#13294B', border: '2px solid #B9C4D3' } as const;
 
-export default function Calculator() {
+type Props = { waNumber: string; eyebrow: string; title: string; note: string; cta: string; ctaNote: string };
+
+export default function Calculator({ waNumber, eyebrow, title, note, cta, ctaNote }: Props) {
   const [pRaw, setP] = useState<string>('4');
   const [lRaw, setL] = useState<string>('3');
   const [len, setLen] = useState(4);
@@ -33,8 +35,8 @@ export default function Calculator() {
     <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '48px 24px', display: 'flex', flexWrap: 'wrap', gap: '24px' }}>
       <div style={{ flex: '1 1 420px', background: '#FFFFFF', borderRadius: '18px', padding: '28px', display: 'flex', flexDirection: 'column', gap: '20px', boxSizing: 'border-box' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          <span style={{ color: '#9A6200', fontWeight: '700', fontSize: '14px', letterSpacing: '0.06em' }}>KALKULATOR PLAFON</span>
-          <h2 style={{ margin: '0', fontSize: '26px', color: '#13294B' }}>Berapa batang yang Anda butuhkan?</h2>
+          <span style={{ color: '#9A6200', fontWeight: '700', fontSize: '14px', letterSpacing: '0.06em' }}>{eyebrow}</span>
+          <h2 style={{ margin: '0', fontSize: '26px', color: '#13294B' }}>{title}</h2>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '16px' }}>
           <label style={labelStyle}>Panjang ruangan (m)
@@ -50,7 +52,7 @@ export default function Calculator() {
             ))}
           </div>
         </div>
-        <p style={{ margin: '0', fontSize: '14px', color: '#4A5566' }}>Estimasi sudah termasuk cadangan potong 10%. Ukuran papan &amp; lis sesuaikan dengan produk IPB.</p>
+        <p style={{ margin: '0', fontSize: '14px', color: '#4A5566' }}>{note}</p>
       </div>
 
       <div style={{ flex: '1 1 340px', background: '#13294B', color: '#FFFFFF', borderRadius: '18px', padding: '28px', display: 'flex', flexDirection: 'column', gap: '18px', boxSizing: 'border-box' }}>
@@ -59,8 +61,8 @@ export default function Calculator() {
           <div style={{ background: '#1E3A64', borderRadius: '14px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}><span style={{ fontSize: '40px', fontWeight: '800', color: '#F5A623' }}>{batang}</span><span style={{ fontSize: '15px', color: '#DCE4EF' }}>batang plafon</span></div>
           <div style={{ background: '#1E3A64', borderRadius: '14px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}><span style={{ fontSize: '40px', fontWeight: '800', color: '#F5A623' }}>{lis}</span><span style={{ fontSize: '15px', color: '#DCE4EF' }}>batang lis (4 m)</span></div>
         </div>
-        <a href={waText(msg)} data-cta="kalkulator" data-category="Plafon PVC Mozart" style={{ background: '#0E7A3F', color: '#FFFFFF', textDecoration: 'none', fontWeight: '700', fontSize: '17px', padding: '16px 20px', borderRadius: '12px', textAlign: 'center' }}>Kirim Hitungan ke Admin &amp; Minta Harga</a>
-        <span style={{ fontSize: '14px', color: '#DCE4EF' }}>Admin akan konfirmasi motif, stok dan ongkos kirim.</span>
+        <a href={waUrl(waNumber, msg)} data-cta="kalkulator" data-category="Plafon PVC Mozart" style={{ background: '#0E7A3F', color: '#FFFFFF', textDecoration: 'none', fontWeight: '700', fontSize: '17px', padding: '16px 20px', borderRadius: '12px', textAlign: 'center' }}>{cta}</a>
+        <span style={{ fontSize: '14px', color: '#DCE4EF' }}>{ctaNote}</span>
       </div>
     </div>
   );

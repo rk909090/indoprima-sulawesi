@@ -1,22 +1,21 @@
 'use client';
 
 import { createContext, useContext, useState, type ReactNode } from 'react';
-import type { CatKey } from '@/lib/home-data';
 
 type CatalogState = {
-  cat: CatKey;
+  cat: string;
   all: boolean;
-  setCat: (k: CatKey) => void;
+  setCat: (k: string) => void;
   setAll: (v: boolean) => void;
 };
 
 const Ctx = createContext<CatalogState | null>(null);
 
 /** Kategori aktif dipakai bersama oleh menu kategori di header dan bagian Katalog. */
-export function CatalogProvider({ children }: { children: ReactNode }) {
-  const [cat, setCatState] = useState<CatKey>('plafon');
+export function CatalogProvider({ children, initial }: { children: ReactNode; initial: string }) {
+  const [cat, setCatState] = useState<string>(initial);
   const [all, setAll] = useState(false);
-  const setCat = (k: CatKey) => {
+  const setCat = (k: string) => {
     setCatState(k);
     setAll(false);
   };
